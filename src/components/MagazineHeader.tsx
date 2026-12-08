@@ -199,6 +199,21 @@ export function MagazineHeader({ onOpenSearch }: MagazineHeaderProps) {
             </kbd>
           </button>
 
+          <Link
+            to="/about"
+            className={`hidden xl:inline-flex items-center px-2.5 py-1.5 rounded-full text-[13px] font-medium transition-colors no-underline ${
+              pathname === '/about'
+                ? overHero
+                  ? 'bg-white/20 text-white'
+                  : 'bg-[#F5F5F7] text-[#1D1D1F]'
+                : overHero
+                ? 'text-white/85 hover:text-white'
+                : 'text-[#515154] hover:text-[#1D1D1F]'
+            }`}
+          >
+            关于本刊
+          </Link>
+
           <a
             href="https://sencium.org/"
             className={`hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[13px] font-medium transition-colors no-underline ${
@@ -244,9 +259,14 @@ export function MagazineHeader({ onOpenSearch }: MagazineHeaderProps) {
           </div>
 
           <div className="pt-3 border-t border-black/[0.06] flex items-center justify-between text-[13.5px]">
-            <Link to="/issues" className="font-medium text-[#1F4E5F] no-underline">
-              往期目录 →
-            </Link>
+            <div className="flex items-center gap-4">
+              <Link to="/issues" className="font-medium text-[#1F4E5F] no-underline">
+                往期目录 →
+              </Link>
+              <Link to="/about" className="text-[#515154] hover:text-[#1D1D1F] no-underline">
+                关于本刊
+              </Link>
+            </div>
             <a
               href="https://sencium.org/"
               className="inline-flex items-center gap-1 text-[#515154] no-underline"

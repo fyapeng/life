@@ -26,6 +26,16 @@ export function MagazineFooter() {
             <p className="text-[14px] leading-[1.82] text-[#515154] max-w-sm">
               在喧嚣的即时资讯之外，以清醒的机制骨架与温和的生活写作，记录科技、社会、经济与普通人的日常。
             </p>
+
+            <div className="text-[13.5px] text-[#515154]">
+              <span>编辑部邮箱：</span>
+              <a
+                href="mailto:editorial@sencium.org"
+                className="font-mono-tab text-[#1F4E5F] hover:text-[#163A47] no-underline"
+              >
+                editorial@sencium.org
+              </a>
+            </div>
           </div>
 
           <div className="lg:col-span-3 space-y-3 text-[13.5px]">
@@ -69,8 +79,21 @@ export function MagazineFooter() {
           </div>
 
           <div className="lg:col-span-2 space-y-3 text-[13.5px]">
-            <div className="text-[12px] font-semibold text-[#1D1D1F]">申椿生态</div>
+            <div className="text-[12px] font-semibold text-[#1D1D1F]">关于与联动</div>
             <ul className="space-y-2 text-[#515154]">
+              <li>
+                <Link to="/about" className="hover:text-[#1D1D1F] transition-colors no-underline">
+                  关于生活季刊
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/about#contact"
+                  className="hover:text-[#1D1D1F] transition-colors no-underline"
+                >
+                  联系编辑部
+                </Link>
+              </li>
               <li>
                 <a
                   href="https://sencium.org/"
@@ -105,14 +128,6 @@ export function MagazineFooter() {
                 >
                   <span>关于申椿</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-45" aria-hidden="true" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:contact@sencium.org"
-                  className="hover:text-[#1D1D1F] transition-colors no-underline"
-                >
-                  联系编辑部
                 </a>
               </li>
             </ul>

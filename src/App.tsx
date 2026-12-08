@@ -7,6 +7,7 @@ import { IssuePage } from './pages/IssuePage';
 import { IssuesArchivePage } from './pages/IssuesArchivePage';
 import { SectionPage } from './pages/SectionPage';
 import { ArticlePage } from './pages/ArticlePage';
+import { AboutPage } from './pages/AboutPage';
 import {
   ARTICLE_MAP,
   ISSUE_MAP,
@@ -28,6 +29,10 @@ function DocumentMetaSync() {
     }
     if (pathname === '/issues') {
       document.title = '往期目录 · 申椿生活季刊';
+      return;
+    }
+    if (pathname === '/about') {
+      document.title = '关于本刊 · 申椿生活季刊';
       return;
     }
     const issueMatch = pathname.match(/^\/issues\/([^/]+)$/);
@@ -85,6 +90,7 @@ export function App() {
             <Route path="/sections/life" element={<Navigate to="/sections/living" replace />} />
             <Route path="/sections/:sectionId" element={<SectionPage />} />
             <Route path="/read/:slug" element={<ArticlePage />} />
+            <Route path="/about" element={<AboutPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
