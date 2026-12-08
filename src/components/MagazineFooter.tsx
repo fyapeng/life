@@ -1,0 +1,112 @@
+import { ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { SECTIONS, getRecentIssues } from '../data/magazine';
+import { SenciumMark } from './SenciumMark';
+
+export function MagazineFooter() {
+  const recentIssues = getRecentIssues(4);
+
+  return (
+    <footer className="bg-[#F5F5F7] text-[#1D1D1F] border-t border-black/[0.06]">
+      <div className="max-w-[1320px] mx-auto px-6 sm:px-10 py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-12 border-b border-black/[0.08]">
+          <div className="lg:col-span-5 space-y-4">
+            <Link to="/" className="inline-flex items-center gap-2.5 no-underline text-[#1D1D1F]">
+              <SenciumMark className="h-7 w-7" />
+              <div>
+                <div className="font-editorial text-[19px] font-bold tracking-[-0.02em]">
+                  申椿生活季刊
+                </div>
+                <div className="font-display-en text-[14px] italic text-[#6E6E73]">
+                  Sencium Life Quarterly
+                </div>
+              </div>
+            </Link>
+
+            <p className="text-[14px] leading-[1.82] text-[#515154] max-w-sm">
+              在喧嚣的即时资讯之外，以清醒的机制骨架与温和的生活写作，记录科技、社会、经济与普通人的日常。
+            </p>
+          </div>
+
+          <div className="lg:col-span-3 space-y-3 text-[13.5px]">
+            <div className="text-[12px] font-semibold text-[#1D1D1F]">近期卷号</div>
+            <ul className="space-y-2 text-[#515154]">
+              {recentIssues.map((iss) => (
+                <li key={iss.id}>
+                  <Link
+                    to={`/issues/${iss.id}`}
+                    className="hover:text-[#1D1D1F] transition-colors no-underline"
+                  >
+                    {iss.issueCode} · {iss.title}
+                  </Link>
+                </li>
+              ))}
+              <li className="pt-1">
+                <Link
+                  to="/issues"
+                  className="text-[#1F4E5F] font-medium hover:text-[#163A47] transition-colors no-underline"
+                >
+                  全部往期目录 →
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="lg:col-span-2 space-y-3 text-[13.5px]">
+            <div className="text-[12px] font-semibold text-[#1D1D1F]">栏目</div>
+            <ul className="space-y-2 text-[#515154]">
+              {SECTIONS.map((sec) => (
+                <li key={sec.id}>
+                  <Link
+                    to={`/sections/${sec.id}`}
+                    className="hover:text-[#1D1D1F] transition-colors no-underline"
+                  >
+                    {sec.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-2 space-y-3 text-[13.5px]">
+            <div className="text-[12px] font-semibold text-[#1D1D1F]">申椿生态</div>
+            <ul className="space-y-2 text-[#515154]">
+              <li>
+                <a
+                  href="https://sencium.org/"
+                  className="inline-flex items-center gap-1 hover:text-[#1D1D1F] transition-colors no-underline"
+                >
+                  <span>申椿主站</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-45" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://med.sencium.org/"
+                  className="inline-flex items-center gap-1 hover:text-[#1D1D1F] transition-colors no-underline"
+                >
+                  <span>诊疗手册</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-45" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://sencium.org/projects"
+                  className="inline-flex items-center gap-1 hover:text-[#1D1D1F] transition-colors no-underline"
+                >
+                  <span>全部项目</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-45" aria-hidden="true" />
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[12.5px] text-[#6E6E73]">
+          <div>© 2026 申椿生活季刊 · Sencium Life Quarterly</div>
+          <div>申椿出版</div>
+        </div>
+      </div>
+    </footer>
+  );
+}

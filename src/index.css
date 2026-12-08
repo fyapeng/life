@@ -1,0 +1,222 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --font-serif-cn: "Noto Serif SC", "Songti SC", "Source Han Serif SC", "STSong", Georgia, serif;
+  --font-serif-en: "Cormorant Garamond", Georgia, serif;
+  --font-sans-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono-tab: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root {
+  --bg-canvas: #FFFFFF;
+  --bg-subtle: #F5F5F7;
+  --bg-dark: #0B0C0E;
+  --ink-primary: #1D1D1F;
+  --ink-secondary: #515154;
+  --ink-tertiary: #6E6E73;
+  --accent: #1F4E5F;
+  --accent-hover: #163A47;
+  --accent-dark: #7CB7C9;
+  --hairline: rgba(29, 29, 31, 0.08);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans-ui);
+    color: var(--ink-primary);
+    background-color: var(--bg-canvas);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    caret-color: var(--accent);
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+  }
+
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif-cn);
+  font-feature-settings: "palt" 1;
+}
+
+.font-display-en {
+  font-family: var(--font-serif-en);
+}
+
+.font-mono-tab {
+  font-family: var(--font-mono-tab);
+  font-variant-numeric: tabular-nums;
+}
+
+.press-scale {
+  transition: transform 140ms var(--ease-out);
+}
+
+.press-scale:active {
+  transform: scale(0.97);
+}
+
+/* Longform editorial magazine prose styles */
+.mag-prose {
+  font-size: 16.5px;
+  line-height: 1.92;
+  color: #27272A;
+}
+
+.mag-prose > * + * {
+  margin-top: 1.35em;
+}
+
+.mag-prose > p:first-of-type {
+  font-family: var(--font-serif-cn);
+  font-size: 18px;
+  line-height: 1.92;
+  color: #1D1D1F;
+}
+
+.mag-prose h2 {
+  font-family: var(--font-serif-cn);
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: #1D1D1F;
+  margin-top: 2.3em;
+  margin-bottom: 0.75em;
+  padding-top: 1.1em;
+  border-top: 1px solid rgba(29, 29, 31, 0.09);
+  scroll-margin-top: 84px;
+}
+
+.mag-prose h3 {
+  font-family: var(--font-serif-cn);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1D1D1F;
+  margin-top: 1.75em;
+  margin-bottom: 0.55em;
+  scroll-margin-top: 84px;
+}
+
+.mag-prose blockquote {
+  margin: 1.8em 0;
+  padding: 0.2em 0 0.2em 1.25em;
+  border-left: 2px solid #1F4E5F;
+  font-family: var(--font-serif-cn);
+  font-size: 17px;
+  line-height: 1.85;
+  color: #515154;
+}
+
+.mag-prose a {
+  color: #1F4E5F;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(31, 78, 95, 0.35);
+}
+
+.mag-prose a:hover {
+  color: #163A47;
+  text-decoration-color: #163A47;
+}
+
+.mag-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 14px;
+  margin: 2em auto;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.07);
+}
+
+.mag-prose ul,
+.mag-prose ol {
+  padding-left: 1.4em;
+  color: #27272A;
+}
+
+.mag-prose li {
+  margin-top: 0.45em;
+}
+
+.mag-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.8em 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+
+.mag-prose thead th {
+  border-top: 1.5px solid #1D1D1F;
+  border-bottom: 1px solid #1D1D1F;
+  padding: 0.7em 0.8em;
+  text-align: left;
+  font-weight: 600;
+  color: #1D1D1F;
+}
+
+.mag-prose tbody td {
+  border-bottom: 1px solid rgba(29, 29, 31, 0.08);
+  padding: 0.65em 0.8em;
+  vertical-align: top;
+}
+
+.mag-prose tbody tr:last-child td {
+  border-bottom: 1.5px solid #1D1D1F;
+}
+
+.mag-prose pre {
+  background: #F5F5F7;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-family: var(--font-mono-tab);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.mag-prose code {
+  font-family: var(--font-mono-tab);
+  font-size: 0.88em;
+  background: #F5F5F7;
+  padding: 0.12em 0.38em;
+  border-radius: 5px;
+}
+
+.mag-prose pre code {
+  background: transparent;
+  padding: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .press-scale:active {
+    transform: none;
+  }
+}
