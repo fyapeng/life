@@ -2,6 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SECTIONS, getRecentIssues } from '../data/magazine';
 import { SenciumMark } from './SenciumMark';
+import { noWidow } from '../utils/typography';
 
 export function MagazineFooter() {
   const recentIssues = getRecentIssues(4);
@@ -23,9 +24,14 @@ export function MagazineFooter() {
               </div>
             </Link>
 
-            <p className="text-[14px] leading-[1.82] text-[#515154] max-w-sm">
-              在这里，好好生活。按季编印，记录时代机制与普通人的日常。
-            </p>
+            <div className="space-y-1.5 max-w-md">
+              <p className="font-editorial text-[15.5px] font-semibold text-[#1D1D1F]">
+                在这里，好好生活。
+              </p>
+              <p className="text-[13.5px] leading-[1.8] text-[#515154]">
+                {noWidow('按季编印，记录时代机制与普通人的日常。')}
+              </p>
+            </div>
 
             <div className="text-[13.5px] text-[#515154]">
               <span>编辑部邮箱：</span>

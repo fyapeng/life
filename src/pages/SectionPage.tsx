@@ -9,6 +9,7 @@ import {
   getAvailableYears,
   type SectionId,
 } from '../data/magazine';
+import { noWidow } from '../utils/typography';
 
 export function SectionPage() {
   const { sectionId } = useParams<{ sectionId: string }>();
@@ -20,7 +21,7 @@ export function SectionPage() {
         <div className="space-y-2.5">
           <h1 className="font-editorial text-[34px] font-bold">未找到这个栏目</h1>
           <p className="text-[15.5px] text-[#515154]">
-            《申椿生活季刊》设有六个固定栏目，你可以返回当期封面或从下方选择对应栏目。
+            {noWidow('《申椿生活季刊》设有六个固定栏目，你可以返回当期封面或从下方选择对应栏目。')}
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-2 max-w-xl mx-auto">
@@ -86,7 +87,7 @@ export function SectionPage() {
               <h1 className="font-editorial text-[36px] sm:text-[48px] font-bold leading-[1.12] tracking-[-0.025em]">
                 {meta.name}
               </h1>
-              <p className="text-[16px] leading-[1.82] text-[#515154]">{meta.desc}</p>
+              <p className="text-[16px] leading-[1.82] text-[#515154]">{noWidow(meta.desc)}</p>
             </div>
 
             {years.length > 0 && (
@@ -153,7 +154,7 @@ export function SectionPage() {
                   <h2 className="font-editorial text-[22px] sm:text-[24px] font-bold text-[#1D1D1F] group-hover:text-[#1F4E5F] transition-colors leading-snug">
                     {art.title}
                   </h2>
-                  <p className="text-[14.5px] leading-[1.78] text-[#515154]">{art.deck}</p>
+                  <p className="text-[14.5px] leading-[1.78] text-[#515154]">{noWidow(art.deck)}</p>
                 </div>
 
                 <div className="hidden md:flex md:col-span-1 justify-end text-[#6E6E73] group-hover:text-[#1F4E5F]">

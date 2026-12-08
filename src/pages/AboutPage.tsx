@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
+import { noWidow } from '../utils/typography';
 
 const EDITORIAL_EMAIL = 'editorial@sencium.org';
 
@@ -49,10 +50,14 @@ export function AboutPage() {
           </h1>
           <div className="space-y-4 text-[16.5px] sm:text-[17.5px] leading-[1.88] text-[#515154] max-w-2xl">
             <p>
-              在即时资讯按秒刷新的年代，我们每天都被推着看遍远方的风浪，却常常来不及看清那些变化怎样一步步走进自己的日常。
+              {noWidow(
+                '在即时资讯按秒刷新的年代，我们每天都被推着看遍远方的风浪，却常常来不及看清那些变化怎样一步步走进自己的日常。',
+              )}
             </p>
             <p>
-              《申椿生活季刊》是一本按春、夏、秋、冬出版的深度读物。我们试着用平实而耐心的长文，把制度、技术、经济与普通人的衣食住行连接起来，陪认真生活的人把世界看明白，把眼前的日子过踏实。
+              {noWidow(
+                '《申椿生活季刊》是一本按春、夏、秋、冬出版的深度读物。我们试着用平实而耐心的长文，把制度、技术、经济与普通人的衣食住行连接起来，陪认真生活的人把世界看明白，把眼前的日子过踏实。',
+              )}
             </p>
           </div>
           <div className="pt-1">
@@ -81,7 +86,7 @@ export function AboutPage() {
                 <h3 className="font-editorial text-[20px] font-bold text-[#1D1D1F]">
                   {item.title}
                 </h3>
-                <p className="text-[14.5px] leading-[1.82] text-[#515154]">{item.desc}</p>
+                <p className="text-[14.5px] leading-[1.82] text-[#515154]">{noWidow(item.desc)}</p>
               </div>
             ))}
           </div>
@@ -99,7 +104,9 @@ export function AboutPage() {
                 {EDITORIAL_EMAIL}
               </div>
               <p className="text-[15px] leading-[1.85] text-[#515154] max-w-2xl">
-                欢迎向编辑部来信讨论文章观点、指正事实细节，或提供值得深入追问的公共选题与一线生活线索；若有投稿或专题合作意向，亦可通过此邮箱联系。
+                {noWidow(
+                  '欢迎向编辑部来信讨论文章观点、指正事实细节，或提供值得深入追问的公共选题与一线生活线索；若有投稿或专题合作意向，亦可通过此邮箱联系。',
+                )}
               </p>
             </div>
 

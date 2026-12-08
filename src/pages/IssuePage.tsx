@@ -8,6 +8,7 @@ import {
   getLatestIssue,
   getRecentIssues,
 } from '../data/magazine';
+import { noWidow } from '../utils/typography';
 
 export function IssuePage() {
   const { issueId } = useParams<{ issueId?: string }>();
@@ -62,7 +63,7 @@ export function IssuePage() {
                 {issue.title}
               </h1>
               <p className="text-[16px] sm:text-[18px] leading-[1.78] text-white/84 max-w-2xl">
-                {issue.subtitle}
+                {noWidow(issue.subtitle)}
               </p>
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 {coverStory && (
@@ -98,7 +99,7 @@ export function IssuePage() {
                     {coverStory.title}
                   </h2>
                   <p className="text-[14px] leading-[1.75] text-white/75 line-clamp-3">
-                    {coverStory.deck}
+                    {noWidow(coverStory.deck)}
                   </p>
                   <div className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-white pt-1">
                     <span>展开本篇</span>
@@ -130,7 +131,7 @@ export function IssuePage() {
                   {annualEditorial.title}
                 </h2>
                 <p className="text-[15px] sm:text-[15.5px] leading-[1.78] text-white/78">
-                  {issue.newYearEditorial.pullQuote}
+                  {noWidow(issue.newYearEditorial.pullQuote)}
                 </p>
               </div>
 
@@ -161,7 +162,7 @@ export function IssuePage() {
             </div>
 
             <p className="text-[16px] leading-[1.88] text-[#515154]">
-              {issue.editorsNote}
+              {noWidow(issue.editorsNote)}
             </p>
           </div>
 
@@ -190,7 +191,7 @@ export function IssuePage() {
                   {coverStory.title}
                 </h3>
                 <p className="text-[13.5px] leading-[1.75] text-[#515154] line-clamp-3">
-                  {coverStory.deck}
+                  {noWidow(coverStory.deck)}
                 </p>
                 <span className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#1F4E5F] pt-1">
                   <span>阅读全文</span>
@@ -211,7 +212,7 @@ export function IssuePage() {
                 本期目录
               </h2>
               <p className="text-[15.5px] text-[#515154]">
-                按「社会」「经济」「文化」「生活」「特刊」分栏编排，每篇均配以纪实影像或馆藏画作。
+                {noWidow('按「社会」「经济」「文化」「生活」「特刊」分栏编排，每篇均配以纪实影像或馆藏画作。')}
               </p>
             </div>
             <div className="font-mono-tab text-[13px] text-[#6E6E73]">
@@ -241,7 +242,7 @@ export function IssuePage() {
                     </Link>
                   </div>
                   <p className="text-[14px] leading-[1.78] text-[#6E6E73]">
-                    {section.desc}
+                    {noWidow(section.desc)}
                   </p>
                 </div>
 
@@ -271,7 +272,7 @@ export function IssuePage() {
                           {art.title}
                         </h3>
                         <p className="text-[14.5px] leading-[1.78] text-[#515154]">
-                          {art.deck}
+                          {noWidow(art.deck)}
                         </p>
                       </div>
                     </Link>
@@ -347,7 +348,7 @@ export function IssuePage() {
                     </div>
                   </div>
                   <p className="text-[13.5px] leading-[1.7] text-[#515154]">
-                    {item.subtitle}
+                    {noWidow(item.subtitle)}
                   </p>
                 </Link>
               );

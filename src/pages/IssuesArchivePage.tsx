@@ -6,6 +6,7 @@ import {
   getArticlesForIssue,
   getIssuesGroupedByYear,
 } from '../data/magazine';
+import { noWidow } from '../utils/typography';
 
 export function IssuesArchivePage() {
   const yearGroups = getIssuesGroupedByYear();
@@ -21,7 +22,7 @@ export function IssuesArchivePage() {
             往期目录
           </h1>
           <p className="text-[16.5px] leading-[1.82] text-[#515154]">
-            按出版年份与连续总期号整理的历期季刊合订目录，点进任一期封面可浏览当卷完整篇目。
+            {noWidow('按出版年份与连续总期号整理的历期季刊合订目录，点进任一期封面可浏览当卷完整篇目。')}
           </p>
         </header>
 
@@ -93,7 +94,7 @@ export function IssuesArchivePage() {
                             </Link>
                           </div>
                           <p className="text-[15.5px] leading-[1.85] text-[#515154]">
-                            {issue.editorsNote}
+                            {noWidow(issue.editorsNote)}
                           </p>
                         </div>
 

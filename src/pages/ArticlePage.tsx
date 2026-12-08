@@ -16,6 +16,7 @@ import {
   loadMarkdownBody,
   slugifyHeading,
 } from '../content/markdownLoader';
+import { noWidow } from '../utils/typography';
 
 function plainText(node: ReactNode): string {
   if (typeof node === 'string' || typeof node === 'number') return String(node);
@@ -163,7 +164,7 @@ export function ArticlePage() {
             {article.title}
           </h1>
 
-          <p className="text-[17px] leading-[1.85] text-[#515154]">{article.deck}</p>
+          <p className="text-[17px] leading-[1.85] text-[#515154]">{noWidow(article.deck)}</p>
         </header>
 
         {/* Curated Lead Photograph or Artwork */}
@@ -208,6 +209,7 @@ export function ArticlePage() {
                   remarkPlugins={[remarkGfm, remarkMath]}
                   rehypePlugins={[rehypeKatex]}
                   components={{
+                    p: ({ children }) => <p>{noWidow(children)}</p>,
                     h2: ({ children }) => {
                       const id = slugifyHeading(plainText(children));
                       return <h2 id={id}>{children}</h2>;
@@ -267,7 +269,7 @@ export function ArticlePage() {
                 {parentIssue.title}
               </div>
               <p className="text-[13.5px] leading-[1.78] text-[#515154]">
-                {parentIssue.subtitle}
+                {noWidow(parentIssue.subtitle)}
               </p>
               <Link
                 to={`/issues/${parentIssue.id}`}
@@ -336,7 +338,7 @@ export function ArticlePage() {
                     {item.title}
                   </h3>
                   <p className="text-[13.5px] leading-[1.7] text-[#515154] line-clamp-2">
-                    {item.deck}
+                    {noWidow(item.deck)}
                   </p>
                 </div>
               </Link>
