@@ -79,20 +79,14 @@
 
 /* Longform editorial magazine prose styles */
 .mag-prose {
-  font-size: 16.5px;
-  line-height: 1.92;
+  font-family: var(--font-serif-cn);
+  font-size: 17px;
+  line-height: 1.95;
   color: #27272A;
 }
 
 .mag-prose > * + * {
   margin-top: 1.35em;
-}
-
-.mag-prose > p:first-of-type {
-  font-family: var(--font-serif-cn);
-  font-size: 18px;
-  line-height: 1.92;
-  color: #1D1D1F;
 }
 
 .mag-prose h2 {
@@ -165,6 +159,7 @@
   width: 100%;
   border-collapse: collapse;
   margin: 1.8em 0;
+  font-family: var(--font-sans-ui);
   font-size: 14.5px;
   line-height: 1.65;
   font-variant-numeric: tabular-nums;
