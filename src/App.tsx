@@ -37,9 +37,13 @@ function DocumentMetaSync() {
       return;
     }
     const secMatch = pathname.match(/^\/sections\/([^/]+)$/);
-    if (secMatch && secMatch[1] in SECTION_MAP) {
-      const sec = SECTION_MAP[secMatch[1] as SectionId];
-      document.title = `${sec.name} · 申椿生活季刊`;
+    if (secMatch) {
+      if (secMatch[1] in SECTION_MAP) {
+        const sec = SECTION_MAP[secMatch[1] as SectionId];
+        document.title = `${sec.name} · 申椿生活季刊`;
+      } else {
+        document.title = '未找到栏目 · 申椿生活季刊';
+      }
       return;
     }
     const readMatch = pathname.match(/^\/read\/([^/]+)$/);
@@ -78,6 +82,7 @@ export function App() {
             <Route path="/" element={<IssuePage />} />
             <Route path="/issues" element={<IssuesArchivePage />} />
             <Route path="/issues/:issueId" element={<IssuePage />} />
+            <Route path="/sections/life" element={<Navigate to="/sections/living" replace />} />
             <Route path="/sections/:sectionId" element={<SectionPage />} />
             <Route path="/read/:slug" element={<ArticlePage />} />
             <Route path="*" element={<Navigate to="/" replace />} />

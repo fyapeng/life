@@ -150,6 +150,8 @@ export function ArticlePage() {
           <div className="flex flex-wrap items-center gap-3 text-[13px] text-[#1F4E5F] font-medium">
             <span>{rubric.name}</span>
             <span className="text-black/25">/</span>
+            <span className="text-[#515154]">文 / {article.author || '申椿'}</span>
+            <span className="text-black/25">/</span>
             <span className="font-mono-tab text-[#6E6E73] font-normal">{article.date}</span>
             <span className="text-black/25">/</span>
             <span className="font-mono-tab text-[#6E6E73] font-normal">
@@ -175,6 +177,8 @@ export function ArticlePage() {
             <img
               src={article.image.src}
               alt={article.image.alt}
+              fetchPriority="high"
+              decoding="async"
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
             />
             <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-sm text-white text-[12px]">
@@ -192,7 +196,12 @@ export function ArticlePage() {
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-8 max-w-[70ch] min-h-[30vh]">
             {loading ? (
-              <div className="py-12 text-[14px] text-[#6E6E73]">正在展开正文…</div>
+              <div className="py-6 space-y-4 animate-pulse" aria-busy="true" aria-label="正在加载正文">
+                <div className="h-4 bg-[#F5F5F7] rounded w-11/12" />
+                <div className="h-4 bg-[#F5F5F7] rounded w-full" />
+                <div className="h-4 bg-[#F5F5F7] rounded w-10/12" />
+                <div className="h-4 bg-[#F5F5F7] rounded w-4/5" />
+              </div>
             ) : (
               <div className="mag-prose">
                 <Markdown

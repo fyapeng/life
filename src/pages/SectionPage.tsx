@@ -12,11 +12,44 @@ import {
 
 export function SectionPage() {
   const { sectionId } = useParams<{ sectionId: string }>();
-  const resolvedSection: SectionId =
-    sectionId && sectionId in SECTION_MAP ? (sectionId as SectionId) : 'cover';
+  const [yearFilter, setYearFilter] = useState<'all' | number>('all');
+
+  if (!sectionId || !(sectionId in SECTION_MAP)) {
+    return (
+      <div className="bg-white text-[#1D1D1F] pt-36 pb-28 px-6 text-center space-y-6">
+        <div className="space-y-2.5">
+          <h1 className="font-editorial text-[34px] font-bold">未找到这个栏目</h1>
+          <p className="text-[15.5px] text-[#515154]">
+            《申椿生活季刊》设有六个固定栏目，你可以返回当期封面或从下方选择对应栏目。
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-2 max-w-xl mx-auto">
+          {SECTIONS.map((sec) => (
+            <Link
+              key={sec.id}
+              to={`/sections/${sec.id}`}
+              className="px-4 py-1.5 rounded-full bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#EBEBF0] text-[13.5px] font-medium transition-colors no-underline"
+            >
+              {sec.name}
+            </Link>
+          ))}
+        </div>
+        <div className="pt-2">
+          <Link
+            to="/"
+            className="press-scale inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#1D1D1F] text-white text-[13.5px] font-medium no-underline"
+          >
+            <span>返回当期封面</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const resolvedSection = sectionId as SectionId;
   const meta = SECTION_MAP[resolvedSection];
   const years = getAvailableYears();
-  const [yearFilter, setYearFilter] = useState<'all' | number>('all');
 
   const articles = getArticlesForSection(resolvedSection).filter((art) => {
     if (yearFilter === 'all') return true;

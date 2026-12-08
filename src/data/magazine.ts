@@ -46,6 +46,7 @@ export interface MagazineArticle {
   topic: string;
   date: string;
   readingTime: string;
+  author?: string;
   image: ArticleImageCredit;
 }
 
@@ -158,7 +159,7 @@ export const ISSUES: MagazineIssue[] = [
     editorsNote:
       '2026 年的夏天在极端的尺幅之间拉开：一边是宇航员绕过月球背面、火箭公司以万亿估值上市，另一边是工人们按周减去两小时工时、数据中心排着长队抢电工，而球迷和乐手为了动态票价与 AI 版权坐在诉讼桌前。这一期试着用同一双眼睛，既留住仰望远方的公共惊奇，也不放过技术与资本落在普通人星期六上的具体细节。',
     coverImage: '/images/summer-cover.jpg',
-    coverAlt: '夏日强光下的结构光影',
+    coverAlt: '阿波罗8号飞船绕月航行期间拍摄的地出景象',
     heroOverlayGradient:
       'linear-gradient(180deg, rgba(11,12,14,0.28) 0%, rgba(11,12,14,0.34) 46%, rgba(11,12,14,0.86) 84%, rgba(11,12,14,0.96) 100%)',
     coverStorySlug: 'looking-at-the-moon-again',
@@ -711,7 +712,7 @@ export const ARTICLES: MagazineArticle[] = [
     issueId: '2026-winter',
     section: 'special',
     title: '一种愿意过的生活',
-    deck: '十月至年底，资金短缺迫使世界粮食计划署削减苏丹约九十万人紧急口粮援助。当一袋高粱的配额、一线城市的社保基数和地球另一端的 AI 就业率同时放在 2026 年的桌面上，我们用这一年的四十四篇文字共同追问生活底线。',
+    deck: '十月至年底，资金短缺迫使世界粮食计划署削减苏丹约九十万人紧急口粮援助。当一袋高粱的配额、一线城市的社保基数和地球另一端的 AI 就业率同时放在 2026 年的桌面上，我们一起追问生活的底线。',
     topic: '年终特稿',
     date: '2026-12-06',
     readingTime: '约 11 分钟',

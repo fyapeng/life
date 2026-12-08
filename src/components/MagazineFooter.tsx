@@ -98,6 +98,23 @@ export function MagazineFooter() {
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-45" aria-hidden="true" />
                 </a>
               </li>
+              <li>
+                <a
+                  href="https://sencium.org/about"
+                  className="inline-flex items-center gap-1 hover:text-[#1D1D1F] transition-colors no-underline"
+                >
+                  <span>关于申椿</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-45" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="mailto:contact@sencium.org"
+                  className="hover:text-[#1D1D1F] transition-colors no-underline"
+                >
+                  联系编辑部
+                </a>
+              </li>
             </ul>
           </div>
         </div>
