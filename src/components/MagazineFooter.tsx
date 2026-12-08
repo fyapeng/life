@@ -24,7 +24,7 @@ export function MagazineFooter() {
             </Link>
 
             <p className="text-[14px] leading-[1.82] text-[#515154] max-w-sm">
-              在喧嚣的即时资讯之外，以清醒的机制骨架与温和的生活写作，记录科技、社会、经济与普通人的日常。
+              在这里，好好生活。按季编印，记录时代机制与普通人的日常。
             </p>
 
             <div className="text-[13.5px] text-[#515154]">

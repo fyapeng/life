@@ -1,9 +1,27 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
-import { SECTIONS } from '../data/magazine';
 
 const EDITORIAL_EMAIL = 'editorial@sencium.org';
+
+const EDITORIAL_BELIEFS = [
+  {
+    title: '讲清机制',
+    desc: '不靠情绪代替分析。面对政策转向、技术冲击与物价起伏，耐着性子把制度来路、利益分配与事实证据摊开讲透。',
+  },
+  {
+    title: '看见具体',
+    desc: '宏大变局最终都会落回一张家庭账单、一份最初的工作、一间安身的屋子与病床前的夜班。我们关心数字背后的具体处境。',
+  },
+  {
+    title: '留出时差',
+    desc: '在信息按秒刷新的年代选择按季出刊，是为了等一时的喧嚣凉下来，把篇幅留给过半年、过几年再翻开依然站得住的长文。',
+  },
+  {
+    title: '清醒温和',
+    desc: '看清现实的约束，不是为了滑向冷漠或犬儒；不替读者下武断的生活宣判，在复杂的世界里守住平实的常识与善意。',
+  },
+];
 
 export function AboutPage() {
   const [copied, setCopied] = useState(false);
@@ -21,56 +39,51 @@ export function AboutPage() {
   return (
     <div className="bg-white text-[#1D1D1F] pt-28 pb-24">
       <div className="max-w-[960px] mx-auto px-6 sm:px-10 space-y-16">
-        {/* Header */}
-        <header className="space-y-5 pb-10 border-b border-black/[0.08]">
-          <h1 className="font-editorial text-[34px] sm:text-[46px] font-bold leading-[1.14] tracking-[-0.025em]">
+        {/* Header & Mission */}
+        <header className="space-y-6 pb-10 border-b border-black/[0.08]">
+          <div className="text-[13.5px] font-semibold text-[#1F4E5F]">
             关于《申椿生活季刊》
+          </div>
+          <h1 className="font-editorial text-[36px] sm:text-[48px] font-bold leading-[1.14] tracking-[-0.025em]">
+            在这里，好好生活。
           </h1>
-          <p className="text-[16.5px] sm:text-[17.5px] leading-[1.88] text-[#515154] max-w-2xl">
-            《申椿生活季刊》按春、夏、秋、冬四季编印，在喧嚣的即时资讯之外，以清醒的机制分析与温和的生活写作，记录科技、社会、经济与普通人的日常。
-          </p>
-        </header>
-
-        {/* Section 1: Rubrics & Editorial Format */}
-        <section className="space-y-8">
-          <div className="space-y-2">
-            <h2 className="font-editorial text-[26px] sm:text-[30px] font-bold tracking-[-0.02em]">
-              栏目与体例
-            </h2>
-            <p className="text-[15px] leading-[1.82] text-[#515154] max-w-2xl">
-              每期围绕一组年度观察设「封面故事」，并设「社会」「经济」「文化」「生活」「特刊」五个常设栏目，采用连续总期号与按年份归档机制，方便随时检索与跨年重读。
+          <div className="space-y-4 text-[16.5px] sm:text-[17.5px] leading-[1.88] text-[#515154] max-w-2xl">
+            <p>
+              在即时资讯按秒刷新的年代，我们每天都被推着看遍远方的风浪，却常常来不及看清那些变化怎样一步步走进自己的日常。
+            </p>
+            <p>
+              《申椿生活季刊》是一本按春、夏、秋、冬出版的深度读物。我们试着用平实而耐心的长文，把制度、技术、经济与普通人的衣食住行连接起来，陪认真生活的人把世界看明白，把眼前的日子过踏实。
             </p>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {SECTIONS.map((sec) => (
-              <Link
-                key={sec.id}
-                to={`/sections/${sec.id}`}
-                className="group rounded-2xl bg-[#F5F5F7] hover:bg-[#EBEBF0] p-6 space-y-2 transition-colors no-underline"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-editorial text-[20px] font-bold text-[#1D1D1F] group-hover:text-[#1F4E5F] transition-colors">
-                    {sec.name}
-                  </span>
-                  <ArrowRight
-                    className="w-4 h-4 text-[#6E6E73] group-hover:text-[#1F4E5F] transition-transform group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </div>
-                <p className="text-[14px] leading-[1.75] text-[#515154]">{sec.desc}</p>
-              </Link>
-            ))}
-          </div>
-
           <div className="pt-1">
             <Link
-              to="/issues"
+              to="/"
               className="inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#1F4E5F] hover:text-[#163A47] no-underline"
             >
-              <span>浏览全部往期目录</span>
+              <span>翻阅当期季刊</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
+          </div>
+        </header>
+
+        {/* Section 1: Editorial Beliefs */}
+        <section className="space-y-8">
+          <h2 className="font-editorial text-[26px] sm:text-[30px] font-bold tracking-[-0.02em]">
+            办刊理念
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {EDITORIAL_BELIEFS.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-2xl bg-[#F5F5F7] p-6 sm:p-7 space-y-2.5"
+              >
+                <h3 className="font-editorial text-[20px] font-bold text-[#1D1D1F]">
+                  {item.title}
+                </h3>
+                <p className="text-[14.5px] leading-[1.82] text-[#515154]">{item.desc}</p>
+              </div>
+            ))}
           </div>
         </section>
 
