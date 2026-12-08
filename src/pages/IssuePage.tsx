@@ -14,6 +14,7 @@ export function IssuePage() {
   const issue = (issueId && ISSUE_MAP[issueId]) || getLatestIssue();
   const issueArticles = getArticlesForIssue(issue.id);
   const coverStory = ARTICLE_MAP[issue.coverStorySlug];
+  const annualEditorial = issue.newYearEditorial ? ARTICLE_MAP[issue.newYearEditorial.slug] : undefined;
   const recentIssues = getRecentIssues(4);
 
   const rubricGroups = RUBRIC_SECTIONS.map((sec) => ({
@@ -112,6 +113,38 @@ export function IssuePage() {
           </div>
         </div>
       </section>
+
+      {/* Annual New Year Editorial Band (when attached to this issue) */}
+      {issue.newYearEditorial && annualEditorial && (
+        <section className="bg-[#102A33] text-white border-b border-white/[0.08]">
+          <div className="max-w-[1320px] mx-auto px-6 sm:px-10 py-10 sm:py-12">
+            <Link
+              to={`/read/${annualEditorial.slug}`}
+              className="group flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-12 no-underline text-white"
+            >
+              <div className="space-y-2.5 max-w-3xl">
+                <div className="text-[13px] font-medium text-[#7CB7C9]">
+                  {issue.newYearEditorial.label}
+                </div>
+                <h2 className="font-editorial text-[26px] sm:text-[32px] font-bold leading-snug tracking-[-0.02em] text-white group-hover:text-[#A9D6E5] transition-colors">
+                  {annualEditorial.title}
+                </h2>
+                <p className="text-[15px] sm:text-[15.5px] leading-[1.78] text-white/78">
+                  {issue.newYearEditorial.pullQuote}
+                </p>
+              </div>
+
+              <span className="press-scale inline-flex items-center gap-2 self-start lg:self-center px-6 py-3 rounded-full bg-white text-[#102A33] text-[14px] font-semibold group-hover:bg-[#F5F5F7] transition-colors shrink-0">
+                <span>阅读献词</span>
+                <ArrowRight
+                  className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </span>
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* Act 2: Editor's Note + Illustrated Cover Story Lead Spread */}
       <section className="bg-white py-20 sm:py-24 border-b border-black/[0.06]">

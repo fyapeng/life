@@ -30,6 +30,11 @@ export interface MagazineIssue {
   coverAlt: string;
   heroOverlayGradient: string;
   coverStorySlug: string;
+  newYearEditorial?: {
+    label: string;
+    slug: string;
+    pullQuote: string;
+  };
 }
 
 export interface MagazineArticle {
@@ -118,6 +123,11 @@ export const ISSUES: MagazineIssue[] = [
     heroOverlayGradient:
       'linear-gradient(180deg, rgba(11,12,14,0.34) 0%, rgba(11,12,14,0.38) 46%, rgba(11,12,14,0.88) 84%, rgba(11,12,14,0.96) 100%)',
     coverStorySlug: 'what-a-job-should-provide',
+    newYearEditorial: {
+      label: '2027 新年献词',
+      slug: '2027-new-year-editorial',
+      pullQuote: '快有快的奔赴，慢有慢的春秋。风催草木，各有花期。',
+    },
   },
   {
     id: '2026-autumn',
@@ -673,6 +683,17 @@ export const ARTICLES: MagazineArticle[] = [
     date: '2026-12-02',
     readingTime: '约 10 分钟',
     image: creditFor('semaglutide-supply-chain-quality'),
+  },
+  {
+    slug: '2027-new-year-editorial',
+    issueId: '2026-winter',
+    section: 'special',
+    title: '世界有世界的速度，人有人的节拍',
+    deck: '《申椿生活季刊》2027 新年献词。过去十二个月里，远方变局、前沿技术与同龄人的道路同时拉开步距；新的一年，愿疾行者不失方向，愿缓步者不负深耕。',
+    topic: '新年献词',
+    date: '2026-12-31',
+    readingTime: '约 8 分钟',
+    image: creditFor('2027-new-year-editorial'),
   },
   {
     slug: 'health-economics-thirty-years',
