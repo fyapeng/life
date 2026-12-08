@@ -102,6 +102,16 @@ export function MagazineFooter() {
               </li>
               <li>
                 <a
+                  href="/rss.xml"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-mono-tab text-[13px] hover:text-[#1D1D1F] transition-colors no-underline"
+                >
+                  RSS 订阅
+                </a>
+              </li>
+              <li>
+                <a
                   href="https://sencium.org/"
                   className="inline-flex items-center gap-1 hover:text-[#1D1D1F] transition-colors no-underline"
                 >

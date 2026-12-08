@@ -8,6 +8,13 @@ const magSource = await readFile('src/data/magazine.ts', 'utf8');
 const escape = (v) =>
   String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]);
 
+const safeCdata = (html) => String(html).replace(/\]\]>/g, ']]]]><![CDATA[>');
+
+const pickField = (block, name) => {
+  const m = block.match(new RegExp(`${name}:\\s*'([^']*)'`));
+  return m ? m[1] : '';
+};
+
 const routes = [
   ['/', '申椿生活季刊 · Sencium Life Quarterly', '在这里，好好生活。《申椿生活季刊》以平实而耐心的长文，记录科技、社会、经济与普通人的日常。'],
   ['/issues', '往期目录 · 申椿生活季刊', '按出版年份与连续总期号整理的《申椿生活季刊》往期目录。'],
@@ -20,18 +27,39 @@ const routes = [
   ['/sections/special', '特刊 · 申椿生活季刊', '收录深度长访谈、专题田野档案与年度长评，为跨领域观察留出从容篇幅。'],
 ];
 
+const sectionMetaMap = Object.fromEntries(
+  [...magSource.matchAll(/id:\s*'([^']+)',\s*\r?\n\s*name:\s*'([^']+)'/g)].map((m) => [m[1], m[2]]),
+);
+
+const issueMetaMap = {};
 const issueMatches = [
-  ...magSource.matchAll(/id:\s*'([^']+)',[\s\S]*?issueCode:\s*'([^']+)',[\s\S]*?title:\s*'([^']+)',\s*\r?\n\s*subtitle:\s*'([^']+)'/g),
+  ...magSource.matchAll(
+    /id:\s*'([^']+)',[\s\S]*?issueCode:\s*'([^']+)',[\s\S]*?seasonLabel:\s*'([^']+)',\s*\r?\n\s*title:\s*'([^']+)',\s*\r?\n\s*subtitle:\s*'([^']+)'/g,
+  ),
 ];
 for (const m of issueMatches) {
-  routes.push([`/issues/${m[1]}`, `${m[2]}：${m[3]} · 申椿生活季刊`, m[4]]);
+  issueMetaMap[m[1]] = { issueCode: m[2], seasonLabel: m[3], title: m[4] };
+  routes.push([`/issues/${m[1]}`, `${m[2]}：${m[4]} · 申椿生活季刊`, m[5]]);
 }
 
-const slugMatches = [
-  ...magSource.matchAll(/slug:\s*'([^']+)',[\s\S]*?title:\s*'([^']+)',\s*\r?\n\s*deck:\s*'([^']+)'/g),
-];
-for (const m of slugMatches) {
-  routes.push([`/read/${m[1]}`, `${m[2]} · 申椿生活季刊`, m[3]]);
+const articlesStart = magSource.indexOf('export const ARTICLES');
+const articlesBlock = articlesStart >= 0 ? magSource.slice(articlesStart) : magSource;
+const parsedArticles = [];
+
+for (const m of articlesBlock.matchAll(/\{\s*slug:\s*'([^']+)'[\s\S]*?image:\s*creditFor\([^)]*\),?\s*\}/g)) {
+  const block = m[0];
+  const art = {
+    slug: m[1],
+    issueId: pickField(block, 'issueId'),
+    section: pickField(block, 'section'),
+    title: pickField(block, 'title'),
+    deck: pickField(block, 'deck'),
+    topic: pickField(block, 'topic'),
+    date: pickField(block, 'date'),
+    readingTime: pickField(block, 'readingTime'),
+  };
+  parsedArticles.push(art);
+  routes.push([`/read/${art.slug}`, `${art.title} · 申椿生活季刊`, art.deck]);
 }
 
 const urls = [];
@@ -60,9 +88,67 @@ for (const [route, title, summary] of routes) {
 
 await writeFile(
   'dist/sitemap.xml',
-  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sencium.org/schemas/sitemap/0.9">\n'.replace(
+    'www.sencium.org/schemas/sitemap/0.9',
+    'www.sitemaps.org/schemas/sitemap/0.9',
+  ) +
     urls.map((u) => `  <url><loc>${escape(u)}</loc></url>`).join('\n') +
     '\n</urlset>\n',
 );
 await writeFile('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
-console.log(`Generated ${urls.length} routes for life.sencium.org`);
+
+const sortedArticles = [...parsedArticles].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+const rssItems = sortedArticles
+  .map((art) => {
+    const link = `${origin}/read/${encodeURIComponent(art.slug)}`;
+    const issueMeta = issueMetaMap[art.issueId] || { issueCode: '', seasonLabel: '' };
+    const sectionName = sectionMetaMap[art.section] || '文章';
+    const pubDate = art.date ? new Date(`${art.date}T00:00:00Z`).toUTCString() : new Date().toUTCString();
+    const metaLine = [
+      issueMeta.issueCode ? `${issueMeta.issueCode}（${issueMeta.seasonLabel}）` : '',
+      sectionName,
+      art.topic,
+      art.readingTime,
+    ]
+      .filter(Boolean)
+      .join(' · ');
+    const plainDesc = metaLine ? `${metaLine} — ${art.deck}` : art.deck;
+    const htmlBody = [
+      `<p><strong>${escape(issueMeta.issueCode)} · ${escape(issueMeta.seasonLabel)}</strong>｜${escape(sectionName)}${art.topic ? ` · ${escape(art.topic)}` : ''}｜文 / 申椿｜${escape(art.readingTime)}</p>`,
+      `<p>${escape(art.deck)}</p>`,
+      `<p><a href="${escape(link)}">阅读原文 →</a></p>`,
+    ].join('');
+
+    return [
+      '    <item>',
+      `      <title>${escape(art.title)}</title>`,
+      `      <link>${escape(link)}</link>`,
+      `      <guid isPermaLink="true">${escape(link)}</guid>`,
+      `      <pubDate>${escape(pubDate)}</pubDate>`,
+      `      <category>${escape(sectionName)}</category>`,
+      `      <description>${escape(plainDesc)}</description>`,
+      `      <content:encoded><![CDATA[${safeCdata(htmlBody)}]]></content:encoded>`,
+      '    </item>',
+    ].join('\n');
+  })
+  .join('\n');
+
+const rssXml = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">',
+  '  <channel>',
+  '    <title>申椿生活季刊 · Sencium Life Quarterly</title>',
+  `    <link>${origin}/</link>`,
+  '    <description>在这里，好好生活。按季编印，记录时代机制与普通人的日常。</description>',
+  '    <language>zh-cn</language>',
+  `    <atom:link href="${origin}/rss.xml" rel="self" type="application/rss+xml" />`,
+  rssItems,
+  '  </channel>',
+  '</rss>',
+  '',
+].join('\n');
+
+await writeFile('dist/rss.xml', rssXml);
+await writeFile('public/rss.xml', rssXml);
+
+console.log(`Generated ${urls.length} routes and ${sortedArticles.length} RSS items for life.sencium.org`);
